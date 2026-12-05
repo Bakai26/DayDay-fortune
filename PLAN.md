@@ -6,18 +6,43 @@ Before writing, read `posted-log.json` so no topic repeats. If today's date (HKT
 ## Fixed-date posts (take priority on that date)
 | Date (HKT) | Topic | Theme |
 |---|---|---|
-| 2026-12-07 | 子月飛星（大雪起）— draft below | ink |
+| 2026-12-07 | 子月飛星（大雪起）— draft below | gold |
 | 2026-12-21 | 冬至：一陽初生，冬至前執屋、做冬習俗同意義 (冬至 = 12-22) | paper |
-| 2027-01-05 | 丑月飛星（小寒起） | ink |
-| 2027-02-03 | 立春前：2027 丁未年九宮飛星全年總覽 | ink |
+| 2027-01-05 | 丑月飛星（小寒起） | gold |
+| 2027-02-03 | 立春前：2027 丁未年九宮飛星全年總覽 | gold |
 | 2027-02-04 | 立春：正式入丁未年，拜太歲／安太歲 | paper |
 
-## Rotation for other days (cycle in this order, pick next unused sub-topic)
-1. **2027 丁未流年** (ink): 年五行特質（丁火＋未土，火土燥）、太歲方/歲破/三煞、各方位飛星逐個講、2027 適合做咩
-2. **12生肖 2027 運程** (ink): 一日一至兩個生肖（事業、財運、感情、健康、開運建議），由鼠到豬
-3. **八宅風水** (paper): 東四命/西四命、四吉方（生氣、天醫、延年、伏位）、四凶方（絕命、五鬼、六煞、禍害）、大門/床頭/書枱點對吉方、東四宅西四宅
-4. **家居風水** (paper): 書枱/home office、客廳、浴室、露台、鏡、植物、魚缸、年尾大掃除
-5. **八字教學** (ink): 延續楊師傅進階系列（十神性情、格局、身強身弱、流年應期、神煞真假等）
+## Rotation for other days
+Owner wants MORE 2027 流年 and 生肖 content (updated 2026-12-06). Use this 5-slot cycle, continuing from the series of the last non-fixed post in posted-log.json:
+**A 2027流年 → B 生肖 → C 2027流年 → D 生肖 → E 其他** (E rotates 八宅 → 家居 → 八字 in turn), then back to A.
+So 4 of every 5 rotation days are 2027 流年 or 生肖. In each series, take the next unused item in its queue.
+
+### Queue A — 2027 丁未流年 (theme gold)
+1. 丁未年總論：丁火＋未土、火土燥，九紫入中宮，明年整體氣場
+2. 正北五黃：全年最需安靜嘅方位，宜靜不宜動
+3. 正西二黑＋三煞（申酉戌）同宮：病符、是非，唔宜動土
+4. 西南：太歲（未）＋六白，唔宜坐太歲向歲破、唔宜大裝修
+5. 東北：歲破（丑）＋三碧，口舌是非
+6. 中宮九紫：喜慶、人緣、家中聚會位
+7. 東南八白：財位
+8. 西北一白：人緣、桃花、貴人
+9. 正南四綠：文昌，讀書考試
+10. 正東七赤：留意破財、口舌
+11. 2027 裝修／搬屋／動土方位宜忌總整理
+12. 2027 開運擺位一圖睇晒（全九宮總結）
+(The full 九宮 overview is the fixed 02-03 post. Rotation items go deeper on one direction or theme each.)
+
+### Queue B — 12生肖 2027 運程 (theme gold), one sign per post
+鼠 → 牛 → 虎 → 兔 → 龍 → 蛇 → 馬 → 羊 → 猴 → 雞 → 狗 → 豬, then 屬羊本命年專題, then 2027 合太歲三生肖（馬兔豬）點把握.
+(The 犯太歲 summary was already posted on 2026-12-04.) Build each reading on the verified 太歲 relationships (值/沖/刑/破/害/六合/三合) and give practical, general advice on career, money, relationships and health. No specific predictions, dates or guarantees.
+
+### Queue E — 其他
+- **八宅風水** (paper): 四吉方（生氣、天醫、延年、伏位）、四凶方（絕命、五鬼、六煞、禍害）、大門/床頭/書枱點對吉方、東四宅西四宅（東四命/西四命入門 already posted 12-05）
+- **家居風水** (paper): 書枱/home office、客廳、浴室、露台、鏡、植物、魚缸、年尾大掃除
+- **八字教學** (gold): 十神性情、格局、身強身弱、流年應期、神煞真假等
+
+### Image themes
+Use only `paper` or `gold`. **Do not use a dark/black background** (owner request). `ink` is retired, and render.py now maps it to gold.
 
 ## Verified facts (use these, don't recompute)
 - 2026 丙午年 year stars: 中1, 西北2, 西3, 東北4, 南5, 北6, 西南7, 東8, 東南9
@@ -43,7 +68,7 @@ Title on image: 子月飛星／大雪起　九宮重新洗牌. Sections: 最須�
 (Write the full caption from the facts above.)
 
 ## How to post
-1. `python3 render.py posts/DATE-slug.json posts/DATE-slug.jpg` (spec format in render.py; theme paper|ink; ≤6 rows per section, ≤2 sections; keep row text ≤22 chars).
+1. `python3 render.py posts/DATE-slug.json posts/DATE-slug.jpg` (spec format in render.py; theme paper|gold; ≤6 rows per section, ≤2 sections; keep row text ≤22 chars).
 2. Read the JPG to check nothing overflows; fix and re-render if needed.
 3. Commit + push to main. Image URL: https://raw.githubusercontent.com/Bakai26/DayDay-fortune/main/posts/DATE-slug.jpg
 4. Windsor.ai for Social Media: instagram `create_image_post` (account 17841452250977710, with alt_text); threads `create_image_post` (account 28661228393553580).

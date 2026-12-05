@@ -1,11 +1,12 @@
 """Render a daydayfortune post card (1080x1350 JPEG) from a JSON spec.
 
 Usage: python3 render.py spec.json out.jpg
-spec = {"theme": "paper" | "ink", "kicker": "...", "title": "...(may contain <br>)", "tag": "...",
+spec = {"theme": "paper" | "gold", "kicker": "...", "title": "...(may contain <br>)", "tag": "...",
         "sections": [{"label": "...", "rows": [["粗體", "說明"], ...]}],
         "quote": "...", "footer": "@daydayfortune"}
 paper = cream paper, black serif, red labels (home feng shui style)
-ink   = black, gold headings, cream text, red tab (八字 / 流年 style)
+gold  = warm champagne, deep-red headings, gold frame (八字 / 流年 / 生肖 style)
+ink   = retired (owner: no dark black backgrounds); now renders as gold
 """
 import json, sys, html
 from playwright.sync_api import sync_playwright
@@ -37,6 +38,18 @@ body{background:#EFE9DE;color:#1E1B18;background-image:radial-gradient(circle at
 .quote{color:#1E1B18}.quote:before{content:"師傅一句";display:block;font-size:24px;color:#B8322A;letter-spacing:4px;margin-bottom:8px;font-family:"Noto Sans CJK HK",sans-serif}
 .ft{border-top:1.5px solid rgba(30,27,24,.3);color:#8C8478}
 """,
+"gold": """
+body{background:#F7EBD3;color:#3A2A1C;background-image:radial-gradient(circle at 50% 12%,rgba(255,250,238,.9),transparent 60%),linear-gradient(180deg,#F8EEDA,#F1DFBF)}
+body:before{content:"";position:absolute;inset:28px;border:2px solid rgba(169,124,46,.55);pointer-events:none}
+body:after{content:"";position:absolute;inset:38px;border:1px solid rgba(169,124,46,.3);pointer-events:none}
+.kick{color:#A97C2E}.ttl{color:#8E2A20}.rule{background:#A97C2E}
+.lab{color:#8E2A20;border-bottom:1.5px solid rgba(169,124,46,.6)}
+.row{border-bottom:1px solid rgba(169,124,46,.25)}.row:last-child{border-bottom:0}
+.row b{color:#8E2A20}.row b:before{content:"◆";color:#A97C2E;margin-right:12px;font-size:24px;vertical-align:4px}
+.row span{color:#3A2A1C}
+.quote{color:#8E2A20;border-top:1.5px solid rgba(169,124,46,.6);border-bottom:1.5px solid rgba(169,124,46,.6);padding:22px 0}
+.ft{border-top:1.5px solid rgba(169,124,46,.45);color:#8A7356}
+""",
 "ink": """
 body{background:#0E0D0B;color:#EDE4D0;background-image:radial-gradient(circle at 50% 18%,rgba(212,170,90,.10),transparent 55%)}
 .kick{color:#D9B56A}.ttl{color:#F4ECD8}.rule{background:#C9A24E}
@@ -52,6 +65,8 @@ body{background:#0E0D0B;color:#EDE4D0;background-image:radial-gradient(circle at
 def build(spec):
     e = html.escape
     theme = spec.get("theme", "paper")
+    if theme == "ink":  # dark theme retired at owner's request; render ink specs in light gold
+        theme = "gold"
     p = [f'<div class="hd"><div class="kick">{e(spec.get("kicker",""))}</div>'
          f'<div class="ttl">{spec["title"]}</div><div class="rule"></div></div>']
     if spec.get("tag"):
