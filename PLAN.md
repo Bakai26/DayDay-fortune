@@ -58,7 +58,7 @@ Use only `paper` or `gold`. **Do not use a dark/black background** (owner reques
 
 ## Style (match existing feed)
 - Cantonese 口語, Traditional Chinese, 楊師傅 voice. Hook question or 「同樣一個X，有人…有人…」opening.
-- Structure: hook → 核心一句 → 分點（emoji 或 ・） → 實戰例子 → 古訣 or 「師傅一句」→ CTA（DM師傅 📩 / masteryeungfengshui.com）→ 5–8 hashtags（always #風水命理 #楊公館）.
+- Structure: hook → 核心一句 → 分點（emoji 或 ・） → 實戰例子 → 古訣 or 「師傅一句」→ CTA（DM師傅 📩 / masteryeungfengshui.pages.dev）→ 5–8 hashtags（always #風水命理 #楊公館）.
 - IG caption 800–1800 chars. Threads ≤500 chars (shortened version, same image).
 - No fear-mongering; frame 禁忌 as practical life advice. No medical/financial guarantees.
 
@@ -73,3 +73,6 @@ Title on image: 子月飛星／大雪起　九宮重新洗牌. Sections: 最須�
 3. Commit + push to main. Image URL: https://raw.githubusercontent.com/Bakai26/DayDay-fortune/main/posts/DATE-slug.jpg
 4. Windsor.ai for Social Media: instagram `create_image_post` (account 17841452250977710, with alt_text); threads `create_image_post` (account 28661228393553580).
 5. Append to posted-log.json {date, topic, series, image, ig_media_id, threads_media_id}; commit + push.
+
+## Website blog
+The website https://masteryeungfengshui.pages.dev/blog reads `blog/posts.json` from this repo's main branch. A separate daily task adds each day's Instagram post with `blog/add.py`, so the poster does not need to touch `blog/`.
