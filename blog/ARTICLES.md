@@ -26,7 +26,7 @@ Two new articles a week for https://masteryeungfengshui.pages.dev/blog, written 
 
 ## Topics (take the first unused one; tick it off with the date)
 Before 立春 (4 Feb 2027), seasonal ones first:
-- [ ] 裝修風水：圖則階段要睇邊幾樣（/moving-home）
+- [x] 裝修風水：圖則階段要睇邊幾樣（/moving-home） 2026-12-31 renovation-floor-plan
 - [ ] 入伙儀式同擇日要注意咩（/date-selection）
 - [ ] 新舖開張風水：選址到收銀台（/shop-office）
 - [ ] 農曆新年前大掃除：風水上先執邊幾處（/home-feng-shui）
